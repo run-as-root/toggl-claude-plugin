@@ -9,7 +9,7 @@ A Claude Code plugin that provides Toggl Track time tracking via MCP tools and a
 ## Commands
 
 ```bash
-npm install          # install dependencies (only @modelcontextprotocol/sdk)
+npm install          # install dependencies (@modelcontextprotocol/sdk, zod)
 node --check index.js  # syntax check
 node index.js        # start the MCP server manually (requires token)
 ```
@@ -22,7 +22,7 @@ No build step, no test runner, no linter configured.
 
 Plain ES module. All tool definitions, handlers, and server wiring are in one file.
 
-**Auth:** reads `TOGGL_API_TOKEN` env var first, falls back to `~/.claude/toggl/credentials` file.
+**Auth:** reads `TOGGL_API_TOKEN` env var first (populated from plugin `userConfig.toggl_api_token`), falls back to `~/.claude/toggl/credentials` file.
 
 **Two API bases:**
 - `https://api.track.toggl.com/api/v9` — CRUD operations (time entries, projects, tasks)
@@ -32,7 +32,7 @@ Both use HTTP Basic Auth: `base64(token + ":api_token")`.
 
 **Workspace ID** is cached in memory after the first `/me` call to avoid repeated round-trips.
 
-### Tools (7 total)
+### Tools (12 total; registered via McpServer.registerTool with zod schemas + annotations)
 
 | Tool | API endpoint |
 |------|-------------|
@@ -43,6 +43,11 @@ Both use HTTP Basic Auth: `base64(token + ":api_token")`.
 | `toggl_get_summary` | POST `/reports/api/v3/workspace/{wid}/summary/time_entries` |
 | `toggl_create_time_entry` | POST `/workspaces/{wid}/time_entries` |
 | `toggl_get_current_timer` | GET `/me/time_entries/current` |
+| `toggl_start_timer` | POST `/workspaces/{wid}/time_entries` (duration -1) |
+| `toggl_stop_timer` | PATCH `/workspaces/{wid}/time_entries/{id}/stop` |
+| `toggl_update_time_entry` | PUT `/workspaces/{wid}/time_entries/{id}` |
+| `toggl_delete_time_entry` | DELETE `/workspaces/{wid}/time_entries/{id}` |
+| `toggl_list_tags` | GET `/workspaces/{wid}/tags` |
 
 **Important workspace constraint:** this Toggl workspace requires both `project_id` and `task_id` on every time entry. Always resolve project → task before calling `toggl_create_time_entry`.
 
@@ -60,7 +65,7 @@ Both use HTTP Basic Auth: `base64(token + ":api_token")`.
 When adding or changing tools:
 1. Update `index.js` (tool definition + handler + switch case)
 2. Update `skills/toggl/SKILL.md` (add tool to table, add usage instructions)
-3. Bump version in `.claude-plugin/marketplace.json`
+3. Bump version in `.claude-plugin/plugin.json`, `marketplace.json`, `package.json`, and `VERSION` in index.js
 4. Push to GitHub
 5. Copy updated files to plugin cache: `~/.claude/plugins/cache/toggl/toggl/<version>/`
 6. Restart Claude Code (or run `claude plugin update toggl@toggl`)

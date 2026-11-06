@@ -8,17 +8,27 @@ A [Claude Code](https://claude.ai/code) plugin that connects to [Toggl Track](ht
 - **Query entries** — "What did I track this week?" / "Show Cover AIT entries for May"
 - **Get summaries** — "How much time did I spend on Cover AIT this month?"
 - **Check running timer** — "Is anything currently running?"
+- **Start / stop timers** — "Start tracking Login Bug" / "Stop the timer"
+- **Edit or delete entries** — "Change yesterday's entry to 2h"
 
 ## Installation
 
 **1. Add the marketplace and install the plugin:**
+
+One step (Claude Code 2.1.275+):
+
+```
+/plugin install toggl --marketplace run-as-root/toggl-claude-plugin
+```
+
+Or:
 
 ```bash
 claude plugin marketplace add https://github.com/run-as-root/toggl-claude-plugin
 claude plugin install toggl
 ```
 
-**2. Add your Toggl API token** (found at [toggl.com/profile](https://track.toggl.com/profile)):
+**2. Add your Toggl API token** — enter it when Claude Code prompts for plugin settings (stored securely), or use the credentials file: (found at [toggl.com/profile](https://track.toggl.com/profile)):
 
 ```bash
 mkdir -p ~/.claude/toggl
@@ -53,6 +63,11 @@ Claude resolves project and task names automatically before logging.
 | `toggl_get_summary` | Aggregated time totals by project and task |
 | `toggl_create_time_entry` | Log a completed time entry |
 | `toggl_get_current_timer` | Check what's currently running |
+| `toggl_start_timer` | Start a running timer |
+| `toggl_stop_timer` | Stop the running timer |
+| `toggl_update_time_entry` | Edit an existing entry |
+| `toggl_delete_time_entry` | Delete an entry |
+| `toggl_list_tags` | List workspace tags |
 
 ## Updating
 

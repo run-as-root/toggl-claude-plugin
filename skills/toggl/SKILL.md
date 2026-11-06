@@ -5,12 +5,12 @@ description: >
   tracking work, "how much did I work", "what did I track", "log X hours on Y",
   "how much time on project/task", "summary for this week", or anything related to
   tracking or reviewing time spent on tasks or projects.
-version: 1.1.0
+version: 1.2.0
 ---
 
 # Toggl Time Tracking
 
-You have access to seven Toggl MCP tools. Use them to log and review time.
+You have access to twelve Toggl MCP tools. Use them to log and review time.
 
 ## Tools Available
 
@@ -23,6 +23,11 @@ You have access to seven Toggl MCP tools. Use them to log and review time.
 | `toggl_get_summary` | Aggregated totals grouped by project → task for a period |
 | `toggl_create_time_entry` | Log a completed time entry (with optional project + task) |
 | `toggl_get_current_timer` | Check what's currently running |
+| `toggl_start_timer` | Start a running timer now |
+| `toggl_stop_timer` | Stop the running timer |
+| `toggl_update_time_entry` | Edit an entry by id (description, duration, start, project, task, tags, billable) |
+| `toggl_delete_time_entry` | Delete an entry by id (always confirm first) |
+| `toggl_list_tags` | List workspace tags |
 
 ## Logging Time
 
@@ -81,9 +86,20 @@ You have access to seven Toggl MCP tools. Use them to log and review time.
 
 "Is anything running?" / "What am I tracking?" → `toggl_get_current_timer`
 
+## Timers
+
+- "Start tracking X on project Y" → resolve project/task, then `toggl_start_timer`
+- "Stop the timer" / "I'm done" → `toggl_stop_timer`, report the logged duration
+
+## Editing and Deleting
+
+- "Change yesterday's entry to 2h" → `toggl_list_time_entries` to find the id, then `toggl_update_time_entry`
+- "Delete that entry" → show the entry, ask for confirmation, then `toggl_delete_time_entry`
+- If several entries match, list them and ask which one
+
 ## Error Handling
 
-- Token error → tell user to check `~/.claude/toggl/credentials`
+- Token error → tell user to set the API token in the plugin settings or `~/.claude/toggl/credentials`
 - Project not found → log without project, mention it
 - Task not found → log with project only, mention it
 - Date ambiguous → pick the most reasonable interpretation, confirm after
