@@ -9,7 +9,7 @@
     {
       "name": "toggl",
       "description": "Log, edit, start/stop and query Toggl Track time entries via natural language",
-      "version": "1.2.1",
+      "version": "1.2.2",
       "source": "./",
       "author": {
         "name": "Vlad Podorozhnyi",

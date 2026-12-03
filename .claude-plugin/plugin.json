@@ -1,7 +1,7 @@
 {
   "name": "toggl",
   "description": "Toggl Track time tracking for Claude Code — log, edit, start/stop and report time entries via natural language",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "author": {
     "name": "Vlad Podorozhnyi",
     "email": "vlad.podorozhnyi@run-as-root.sh"

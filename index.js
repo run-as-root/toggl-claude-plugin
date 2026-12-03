@@ -28,7 +28,7 @@ function loadToken() {
 
 const API_TOKEN = loadToken();
 const AUTH_HEADER = 'Basic ' + Buffer.from(`${API_TOKEN}:api_token`).toString('base64');
-const VERSION = '1.2.1';
+const VERSION = '1.2.2';
 const COMMON_HEADERS = { 'Authorization': AUTH_HEADER, 'Content-Type': 'application/json' };
 
 let _workspaceId = null;
